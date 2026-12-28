@@ -1,4 +1,99 @@
----
-layout: home
-author_profile: true
----
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI·IT 프로젝트 헤드헌팅</title>
+<meta name="description" content="AI 개발자와 AI 프로젝트를 잇는 헤드헌팅. 기술과 일정, 조건에 맞는 AI·IT 프로젝트를 메일로 전합니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2a2b'/%3E%3Cpath d='M8 10C18 10 14 22 24 22' fill='none' stroke='%23ffb43a' stroke-width='3'/%3E%3Ccircle cx='8' cy='10' r='3' fill='%23ffb43a'/%3E%3Ccircle cx='24' cy='22' r='3' fill='%23ffb43a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0f2a2b;--deep2:#173a3b;--line:#3d6362;--mist:#dfeae6;--soft:#a9c2bd;--amber:#ffb43a;--display:"Hahmlet",serif;--body:"IBM Plex Sans KR",sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--deep);color:var(--mist);font:400 17px/1.75 var(--body);word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--amber);outline-offset:5px;border-radius:4px}
+.wrap{width:min(1120px,100% - 44px);margin-inline:auto}
+.hero{min-height:min(100svh,820px);display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-block:64px}
+h1{font:700 clamp(40px,5.6vw,72px)/1.22 var(--display);letter-spacing:-.035em;color:#fff;text-wrap:balance}
+.lead{margin-top:28px;max-width:30em;color:var(--soft);font-size:18px}
+.mail{display:inline-block;margin-top:36px;padding:14px 26px;background:var(--amber);color:#1d1604;font-weight:600;font-size:18px;text-decoration:none;border-radius:999px;transition:background .2s}
+.mail:hover{background:#ffd083}
+svg.map{width:100%;height:auto;display:block;overflow:visible}
+.map text{font:500 17px var(--body);fill:var(--soft)}
+.map .side{font-size:14px;fill:#86a5a0}
+.map .w{fill:none;stroke:var(--line);stroke-width:1.5}
+.map circle{fill:var(--deep);stroke:var(--line);stroke-width:2}
+.map .hit .w{stroke:var(--amber);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s .5s cubic-bezier(.6,0,.2,1) forwards}
+.map .hit text{fill:#fff;font-weight:600}
+.map .hit circle{fill:var(--amber);stroke:var(--amber)}
+@keyframes draw{to{stroke-dashoffset:0}}
+h1 em{font-style:normal;color:var(--amber)}
+.ai{background:var(--amber);color:#1d1604;padding-block:104px}
+.ai dl{margin-top:52px;border-top:2px solid #1d1604}
+.ai dl div{display:grid;grid-template-columns:1fr 1.25fr;gap:32px;align-items:baseline;padding-block:24px;border-bottom:1px solid #a8701a}
+.ai dt{font:700 clamp(24px,3vw,36px)/1.35 var(--display);letter-spacing:-.03em}
+.ai dd{font-size:18px;color:#3d2c06}
+.also{margin-top:32px;font-weight:500}
+.steps{background:var(--mist);color:#163031;padding-block:104px}
+h2{font:700 clamp(28px,3.4vw,42px)/1.35 var(--display);letter-spacing:-.03em;text-wrap:balance}
+.steps ol{list-style:none;padding:0;margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid #163031;padding-top:22px}
+.steps li::before{content:counter(s);font:700 20px var(--display);color:#a35f00}
+.steps h3{font:600 21px/1.5 var(--body);margin:6px 0 10px}
+.steps p{color:#3f5a59}
+.end{padding-block:112px 64px}
+.end h2{color:#fff}
+.big{display:inline-block;margin-top:24px;font:700 clamp(32px,7vw,84px)/1.2 var(--display);letter-spacing:-.03em;color:var(--amber);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 3px no-repeat;transition:background-size .35s}
+.big:hover{background-size:100% 3px}
+.note{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:52px;padding-block:72px 60px;min-height:0}.steps,.ai{padding-block:76px}.ai dl div{grid-template-columns:1fr;gap:4px}.steps ol{grid-template-columns:1fr;gap:34px;margin-top:40px}.end{padding-block:84px 48px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.map .hit .w{animation:none;stroke-dashoffset:0}*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="wrap hero">
+  <div>
+    <h1><em>AI</em> 개발자와<br><em>AI</em> 프로젝트를<br>잇습니다</h1>
+    <p class="lead">AI와 IT 프로젝트 전문 헤드헌팅입니다. 생성형 AI부터 웹, 앱, 인프라까지, 기술과 일정에 맞는 프로젝트를 전합니다.</p>
+    <a class="mail" href="mailto:hj@smate.kr">메일로 문의하기</a>
+  </div>
+  <svg class="map" viewBox="0 0 440 430" role="img" aria-label="개발 분야와 프로젝트를 잇는 그림. AI 엔지니어와 AI 에이전트, 데이터·ML과 생성형 AI의 연결이 강조되어 있다">
+    <text class="side" x="0" y="16">개발자</text><text class="side" x="440" y="16" text-anchor="end">프로젝트</text>
+    <g><path class="w" pathLength="1" d="M118 70C220 70 220 150 312 150"/><text x="0" y="76">백엔드</text><circle cx="112" cy="70" r="6"/><circle cx="318" cy="150" r="6"/><text x="440" y="156" text-anchor="end">금융 시스템</text></g>
+    <g><path class="w" pathLength="1" d="M118 230C220 230 220 310 312 310"/><text x="0" y="236">프론트엔드</text><circle cx="112" cy="230" r="6"/><circle cx="318" cy="310" r="6"/><text x="440" y="316" text-anchor="end">커머스 앱</text></g>
+    <g><path class="w" pathLength="1" d="M118 390C220 390 220 390 312 390"/><text x="0" y="396">인프라</text><circle cx="112" cy="390" r="6"/><circle cx="318" cy="390" r="6"/><text x="440" y="396" text-anchor="end">클라우드 전환</text></g>
+    <g class="hit"><path class="w" pathLength="1" d="M118 150C220 150 220 70 312 70"/><text x="0" y="156">AI 엔지니어</text><circle cx="112" cy="150" r="8"/><circle cx="318" cy="70" r="8"/><text x="440" y="76" text-anchor="end">AI 에이전트</text></g>
+    <g class="hit"><path class="w" pathLength="1" d="M118 310C220 310 220 230 312 230"/><text x="0" y="316">데이터·ML</text><circle cx="112" cy="310" r="8"/><circle cx="318" cy="230" r="8"/><text x="440" y="236" text-anchor="end">생성형 AI</text></g>
+  </svg>
+</section>
+<section class="ai"><div class="wrap">
+  <h2>지금 가장 빠르게 늘어나는 일,<br>AI 프로젝트에 집중합니다</h2>
+  <dl>
+    <div><dt>생성형 AI 서비스</dt><dd>LLM을 활용한 챗봇, 문서 작성, 상담 서비스 개발</dd></div>
+    <div><dt>AI 에이전트</dt><dd>사내 시스템과 도구를 연결해 업무를 자동화하는 개발</dd></div>
+    <div><dt>RAG·사내 지식 검색</dt><dd>기업 문서를 찾아 근거와 함께 답하는 검색 시스템 구축</dd></div>
+    <div><dt>MLOps·AI 인프라</dt><dd>모델 배포와 운영, GPU 환경과 데이터 파이프라인 구성</dd></div>
+  </dl>
+  <p class="also">백엔드, 프론트엔드, 모바일, 클라우드 프로젝트도 함께 다룹니다.</p>
+</div></section>
+<section class="steps"><div class="wrap">
+  <h2>이렇게 진행합니다</h2>
+  <ol>
+    <li><h3>경력과 조건을 듣습니다</h3><p>주로 쓰는 기술, 가능한 시기, 근무 방식과 희망 조건을 메일로 알려주세요.</p></li>
+    <li><h3>맞는 프로젝트를 전합니다</h3><p>업무 내용과 기간, 근무지, 조건을 정리해 보내드립니다.</p></li>
+    <li><h3>관심이 있으면 연결합니다</h3><p>답장을 주시면 일정을 조율하고 다음 절차를 안내합니다.</p></li>
+  </ol>
+</div></section>
+</main>
+<footer class="wrap end">
+  <h2>AI 프로젝트를 찾고 있거나, AI 개발자를 찾고 있다면</h2>
+  <a class="big" href="mailto:hj@smate.kr">hj@smate.kr</a>
+  <p class="note">프로젝트 안내 메일을 그만 받고 싶으시면 위 주소로 알려주세요.</p>
+</footer>
+</body>
+</html>
