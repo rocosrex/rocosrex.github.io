@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>프로젝트 안내 메일 수신거부</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2a2b'/%3E%3Cpath d='M8 10C18 10 14 22 24 22' fill='none' stroke='%23ffb43a' stroke-width='3'/%3E%3Ccircle cx='8' cy='10' r='3' fill='%23ffb43a'/%3E%3Ccircle cx='24' cy='22' r='3' fill='%23ffb43a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{--deep:#0f2a2b;--line:#3d6362;--mist:#dfeae6;--soft:#a9c2bd;--amber:#ffb43a;min-height:100vh;background:var(--deep);color:var(--mist);font:400 17px/1.75 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased;padding:clamp(48px,11vw,120px) 24px 56px}
+main{width:min(560px,100%);margin-inline:auto}
+svg{display:block;width:200px;height:56px;margin-bottom:36px;overflow:visible}
+path{fill:none;stroke:var(--amber);stroke-width:3;stroke-linecap:round;stroke-dasharray:1 1.2;transition:stroke-dashoffset .7s cubic-bezier(.6,0,.2,1),stroke .7s}
+circle{fill:var(--amber);transition:fill .7s}
+.cut path{stroke-dashoffset:.42;stroke:var(--line)}.cut circle{fill:var(--line)}
+h1{font:700 clamp(30px,8.4vw,44px)/1.35 "Hahmlet",serif;letter-spacing:-.03em;color:#fff;text-wrap:balance;outline:0}
+p{margin-top:18px;text-wrap:pretty}
+b{color:#fff;font-weight:600;overflow-wrap:anywhere}
+.go{display:block;width:100%;margin-top:34px;padding:16px 28px;min-height:60px;border:0;border-radius:999px;background:var(--amber);color:#1d1604;font-family:inherit;font-size:19px;font-weight:600;line-height:1.4;cursor:pointer}
+.go:hover{background:#ffd083}.go:disabled{background:var(--line);color:#fff;cursor:default}
+@media (min-width:600px){.go{width:auto;min-width:240px}}
+a{color:var(--amber);font-weight:500}
+:is(a,button):focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:999px}
+.en{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--soft);font-size:15px;line-height:1.65}
+.bad{margin-top:22px;padding:14px 18px;background:#fff1d6;color:#4a2f00;border-radius:10px}
+dl{margin-top:28px;border-top:1px solid var(--line)}
+dl div{display:flex;gap:20px;padding:13px 0;border-bottom:1px solid var(--line)}
+dt{flex:0 0 5.5em;color:var(--soft)}dd{color:#fff;overflow-wrap:anywhere;min-width:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main id="m"><noscript><h1>프로젝트 안내 메일 수신거부</h1><p>이 브라우저에서는 버튼을 쓸 수 없습니다. <a href="mailto:hj@smate.kr?subject=%EC%88%98%EC%8B%A0%EA%B1%B0%EB%B6%80">hj@smate.kr</a>로 "수신거부"라고 보내 주세요.</p></noscript></main>
+<script>
+const API='https://100ygm9aqb.execute-api.ap-northeast-2.amazonaws.com/unsubscribe';   /* deploy/template.yaml의 StopUrl */
+const M=document.querySelector('#m'),t=new URLSearchParams(location.search).get('t')||'';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`),to='<a href="mailto:hj@smate.kr?subject=%EC%88%98%EC%8B%A0%EA%B1%B0%EB%B6%80">hj@smate.kr</a>';
+const line=c=>`<svg class="${c?'cut':''}" viewBox="0 0 200 56" aria-hidden="true"><path pathLength="1" d="M8 10C60 10 74 18 100 28"/><path pathLength="1" d="M192 46C140 46 126 38 100 28"/><circle cx="8" cy="10" r="7"/><circle cx="192" cy="46" r="7"/></svg>`;
+const en=s=>`<p class="en" lang="en">${s}</p>`,day=s=>s.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1년 $2월 $3일');
+const put=(h,focus)=>{M.innerHTML=h;if(focus)M.querySelector('h1').focus()};
+const ask=(mail,bad)=>line()+`<h1 tabindex="-1">프로젝트 안내 메일을 그만 받으시겠습니까?</h1><p>아래 버튼을 한 번 누르시면 ${mail?`<b>${esc(mail)}</b> 주소로`:'이 메일을 받으신 주소로'} 더 이상 보내지 않습니다.</p>${bad?`<p class="bad" role="alert">처리하지 못했습니다. 잠시 뒤 다시 눌러 주세요. 계속 안 되면 hj@smate.kr로 알려 주세요.</p>`:''}<button class="go">${bad?'다시 수신거부하기':'수신거부하기'}</button>`+en('Press the button once to unsubscribe this address from our project emails.');
+const done=(r,old)=>line(1)+`<h1 tabindex="-1">${old?'이미 수신거부하셨습니다':'수신거부했습니다'}</h1><p>${r.test?'시험 메일의 링크라 실제로 바뀐 것은 없습니다.':'이 주소로 프로젝트 안내 메일을 보내지 않습니다.'}</p><dl><div><dt>이메일</dt><dd>${esc(r.mail)}</dd></div>${r.at?`<div><dt>처리한 날</dt><dd>${esc(day(r.at))}</dd></div>`:''}</dl><p>다시 받고 싶으시면 <a href="mailto:hj@smate.kr">hj@smate.kr</a>로 알려 주세요.</p>`+en(r.test?'This was a test link. Nothing was changed.':'You are unsubscribed. We will not send project emails to this address.');
+const wrong=()=>`<h1 tabindex="-1">링크를 확인할 수 없습니다</h1><p>주소가 잘렸거나 바뀐 것 같습니다. 받으신 메일에서 "수신거부"를 다시 눌러 주세요.</p><p>그래도 안 되면 ${to}로 "수신거부"라고 보내 주세요. 저희가 처리하겠습니다.</p>`+en('This link is not valid. Open the link in your email again, or write to hj@smate.kr.');
+const call=async method=>{const r=await fetch(API+'?t='+encodeURIComponent(t),{method,credentials:'omit',signal:AbortSignal.timeout(20000)});if(r.status===404)return null;if(!r.ok)throw Error(r.status);return r.json()};
+let mail='';
+M.addEventListener('click',async e=>{const b=e.target.closest('.go');if(!b||b.disabled)return;b.disabled=true;b.textContent='처리하는 중';
+  try{const r=await call('POST');if(!r)return put(wrong(),1);if(!r.done)throw Error('not done');M.querySelector('svg').classList.add('cut');setTimeout(()=>put(done(r),1),matchMedia('(prefers-reduced-motion:reduce)').matches?0:700)}
+  catch{put(ask(mail,1));M.querySelector('.go').focus()}});
+/* 열기만 해서는 처리하지 않는다. 상태를 읽지 못해도 버튼은 보여 준다 */
+(async()=>{if(!t)return put(wrong());const w=setTimeout(()=>put('<p role="status">확인하고 있습니다.</p>'),400);
+  try{const r=await call('GET');mail=r?r.mail:'';put(!r?wrong():r.done?done(r,1):ask(mail))}catch{put(ask(''))}finally{clearTimeout(w)}})();
+</script></body></html>
